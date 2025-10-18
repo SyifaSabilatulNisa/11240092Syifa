@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Atletik Syifa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .change-photo-btn {
+            position: absolute;
+            bottom: 25px;
+            right: 10px;
+            background: rgba(37, 117, 252, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .change-photo-btn:hover {
+            background: rgba(37, 117, 252, 1);
+            transform: scale(1.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #2575fc;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skill-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #2575fc;
+        }
+        
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: #2575fc;
+            width: 30px;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+        
+        button:hover {
+            background: #1a68e8;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        /* Modal untuk upload foto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            margin-bottom: 20px;
+            color: #2575fc;
+        }
+        
+        .file-input-container {
+            margin: 20px 0;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px dashed #2575fc;
+            border-radius: 5px;
+            background: #f8fbff;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+            margin: 0 5px;
+        }
+        
+        .cancel-btn {
+            background: #6c757d;
+        }
+        
+        .cancel-btn:hover {
+            background: #5a6268;
+        }
+        
+        @media (max-width: 768px) {
+            .skills-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .skill-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-container">
+                <img src="https://via.placeholder.com/150" alt="Foto Profil" class="profile-img" id="profileImage">
+                <button class="change-photo-btn" id="changePhotoBtn">📷</button>
+            </div>
+            <h1>Syifa Sabilatul Nisa</h1>
+            <p class="tagline">STMIK DCI Kota Tasikmalaya</p>
+        </div>
+    </header>
+    
+    <section id="keahlian">
+        <div class="container">
+            <h2>Keahlian Atletik</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🏃‍♀️</div>
+                    <h3>Lari Jarak Pendek</h3>
+                    <p>Spesialis lari sprint 100m dan 200m dengan teknik start dan finish yang optimal. Fokus pada kecepatan maksimal dan reaksi yang cepat.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🦘</div>
+                    <h3>Lompat Jauh</h3>
+                    <p>Menguasai teknik awalan, tolakan, dan pendaratan untuk mencapai jarak maksimal. Terampil dalam gaya jongkok dan menggantung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="kontak">
+        <div class="container">
+            <h2>Kontak</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong>
+                            <p>syifasabilatulnisa22@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <strong>Telepon</strong>
+                            <p>+62 857-9434-6173</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Alamat</strong>
+                            <p>Jln Indihiang Kota Tasikmalaya</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Kirim Pesan</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="nama">Nama</label>
+                            <input type="text" id="nama" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Syifa Sabilatul Nisa - Atlet Atletik</p>
+        </div>
+    </footer>
+
+    <!-- Modal untuk mengganti foto -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <h3>Ganti Foto Profil</h3>
+            <div class="file-input-container">
+                <input type="file" id="fileInput" class="file-input" accept="image/*">
+            </div>
+            <div class="modal-buttons">
+                <button class="cancel-btn" id="cancelBtn">Batal</button>
+                <button id="uploadBtn">Unggah</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elemen DOM
+        const changePhotoBtn = document.getElementById('changePhotoBtn');
+        const profileImage = document.getElementById('profileImage');
+        const photoModal = document.getElementById('photoModal');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        // Buka modal saat tombol ganti foto diklik
+        changePhotoBtn.addEventListener('click', () => {
+            photoModal.style.display = 'flex';
+        });
+
+        // Tutup modal saat tombol batal diklik
+        cancelBtn.addEventListener('click', () => {
+            photoModal.style.display = 'none';
+            fileInput.value = '';
+        });
+
+        // Tutup modal saat klik di luar modal
+        window.addEventListener('click', (e) => {
+            if (e.target === photoModal) {
+                photoModal.style.display = 'none';
+                fileInput.value = '';
+            }
+        });
+
+        // Unggah foto saat tombol unggah diklik
+        uploadBtn.addEventListener('click', () => {
+            const file = fileInput.files[0];
+            if (file) {
+                // Validasi tipe file
+                if (!file.type.match('image.*')) {
+                    alert('Harap pilih file gambar (JPG, PNG, dll.)');
+                    return;
+                }
+
+                // Validasi ukuran file (maksimal 2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Ukuran file maksimal 2MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // Set foto profil dengan gambar yang dipilih
+                    profileImage.src = e.target.result;
+                    
+                    // Simpan ke localStorage agar tetap tersimpan
+                    localStorage.setItem('profilePhoto', e.target.result);
+                    
+                    // Tutup modal dan reset input file
+                    photoModal.style.display = 'none';
+                    fileInput.value = '';
+                    
+                    alert('Foto profil berhasil diubah!');
+                };
+                
+                reader.readAsDataURL(file);
+            } else {
+                alert('Harap pilih foto terlebih dahulu');
+            }
+        });
+
+        // Muat foto dari localStorage saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedPhoto = localStorage.getItem('profilePhoto');
+            if (savedPhoto) {
+                profileImage.src = savedPhoto;
+            }
+        });
+    </script>
+</body>
+</html>
